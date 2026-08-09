@@ -12,6 +12,14 @@ A production-ready healthcare analytics platform that combines **knowledge graph
 
 ---
 
+> ### 📍 Project Status — In Active Development
+>
+> **Committed so far:** `.github/workflows/ci.yml`, `docker/docker-compose.yml`, `src/__init__.py`, `src/config.py`, `src/knowledge_graph/__init__.py`, `src/knowledge_graph/queries.py`, `src/knowledge_graph/schema.py`
+>
+> **Still to be implemented:** `src/ingestion/pipeline.py`, `src/knowledge_graph/build_graph.py`, `src/ml_models/train.py`, `setup.py`, `synthea_loader.py`, `fhir_transformer.py`, `ontology_mapper.py`, `readmission_model.py`, `graph_features.py`, `evaluation.py`, `query_engine.py`, `graph_retriever.py`, `prompts.py`, `main.py`, `patients.py`, `predictions.py`, `schemas.py`, `01_data_exploration.ipynb`, `02_graph_analysis.ipynb`, `03_model_training.ipynb`, `test_ingestion.py`, `test_ml_models.py`, `test_api.py`, `tests/test_knowledge_graph.py`
+>
+> The architecture, setup, and usage sections below describe the target design for this project. Components listed as still to be implemented are tracked in the Roadmap at the end of this README — some setup or usage commands will not run until those land.
+
 ## 🎯 Executive Summary
 
 This project demonstrates an end-to-end healthcare analytics solution that:
@@ -421,6 +429,45 @@ pytest tests/test_knowledge_graph.py -v
 Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
+
+## 🗺️ Roadmap
+
+**Built**
+
+- [x] `.github/workflows/ci.yml`
+- [x] `docker/docker-compose.yml`
+- [x] `src/__init__.py`
+- [x] `src/config.py`
+- [x] `src/knowledge_graph/__init__.py`
+- [x] `src/knowledge_graph/queries.py`
+- [x] `src/knowledge_graph/schema.py`
+
+**Planned**
+
+- [ ] `src/ingestion/pipeline.py`
+- [ ] `src/knowledge_graph/build_graph.py`
+- [ ] `src/ml_models/train.py`
+- [ ] `setup.py`
+- [ ] `synthea_loader.py`
+- [ ] `fhir_transformer.py`
+- [ ] `ontology_mapper.py`
+- [ ] `readmission_model.py`
+- [ ] `graph_features.py`
+- [ ] `evaluation.py`
+- [ ] `query_engine.py`
+- [ ] `graph_retriever.py`
+- [ ] `prompts.py`
+- [ ] `main.py`
+- [ ] `patients.py`
+- [ ] `predictions.py`
+- [ ] `schemas.py`
+- [ ] `01_data_exploration.ipynb`
+- [ ] `02_graph_analysis.ipynb`
+- [ ] `03_model_training.ipynb`
+- [ ] `test_ingestion.py`
+- [ ] `test_ml_models.py`
+- [ ] `test_api.py`
+- [ ] `tests/test_knowledge_graph.py`
 
 ## 📄 License
 
