@@ -6,19 +6,17 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI/CD](https://github.com/BrianKeith2027/healthcare-knowledge-graph-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/BrianKeith2027/healthcare-knowledge-graph-ml/actions)
 
-A production-ready healthcare analytics platform that combines **knowledge graph architecture**, **machine learning predictions**, and **LLM-powered natural language querying** to deliver actionable clinical insights.
-
-![Architecture Overview](docs/images/architecture-diagram.png)
+A reference architecture, in development, for a healthcare analytics platform that combines **knowledge graph architecture**, **machine learning predictions**, and **LLM-powered natural language querying** on synthetic patient data. Nothing in this repo has been deployed or trained; the status block below says exactly what exists.
 
 ---
 
-> ### 📍 Project Status — In Active Development
+> ### 📍 Project Status: In Active Development
 >
 > **Committed so far:** `.github/workflows/ci.yml`, `docker/docker-compose.yml`, `src/__init__.py`, `src/config.py`, `src/knowledge_graph/__init__.py`, `src/knowledge_graph/queries.py`, `src/knowledge_graph/schema.py`
 >
 > **Still to be implemented:** `src/ingestion/pipeline.py`, `src/knowledge_graph/build_graph.py`, `src/ml_models/train.py`, `setup.py`, `synthea_loader.py`, `fhir_transformer.py`, `ontology_mapper.py`, `readmission_model.py`, `graph_features.py`, `evaluation.py`, `query_engine.py`, `graph_retriever.py`, `prompts.py`, `main.py`, `patients.py`, `predictions.py`, `schemas.py`, `01_data_exploration.ipynb`, `02_graph_analysis.ipynb`, `03_model_training.ipynb`, `test_ingestion.py`, `test_ml_models.py`, `test_api.py`, `tests/test_knowledge_graph.py`
 >
-> The architecture, setup, and usage sections below describe the target design for this project. Components listed as still to be implemented are tracked in the Roadmap at the end of this README — some setup or usage commands will not run until those land.
+> The architecture, setup, and usage sections below describe the target design for this project. Components listed as still to be implemented are tracked in the Roadmap at the end of this README; some setup or usage commands will not run until those land.
 
 ## 🎯 Executive Summary
 
@@ -28,16 +26,19 @@ This project demonstrates an end-to-end healthcare analytics solution that:
 - **Builds a knowledge graph** in Neo4j modeling patient journeys, conditions, medications, and outcomes
 - **Trains machine learning models** to predict patient readmission risk and adverse outcomes
 - **Integrates LLMs via GraphRAG** for natural language clinical queries
-- **Deploys to production** with Docker, FastAPI, and CI/CD pipelines
+- **Targets containerized deployment** with Docker, FastAPI, and CI/CD (compose file and CI workflow committed; API not yet)
 
-### Key Outcomes
+### Design targets (not measurements)
 
-| Metric | Result |
-|--------|--------|
-| Patient Readmission Prediction AUC | 0.847 |
-| Knowledge Graph Entities | 50,000+ |
-| Query Response Time | <200ms |
-| API Uptime | 99.9% |
+No model has been trained and nothing has been deployed. These are the targets the design
+is built toward; each row is replaced by a measured number, with the notebook or run that
+produced it, when the component lands.
+
+| Target | Value | Status |
+|--------|-------|--------|
+| Patient readmission prediction AUC | ≥ 0.80 on a held-out synthetic set | not yet measured |
+| Knowledge graph entities (synthetic Synthea cohort) | 50,000+ | graph builder not yet committed |
+| Query response time (p95, GraphRAG endpoint) | < 200 ms excluding LLM generation | API not yet committed |
 
 ---
 
@@ -215,14 +216,10 @@ Predicts 30-day hospital readmission risk using patient history, conditions, and
 - Prior admission frequency
 - Graph-based features (PageRank, community detection)
 
-**Performance:**
-
-| Metric | Score |
-|--------|-------|
-| AUC-ROC | 0.847 |
-| Precision | 0.792 |
-| Recall | 0.756 |
-| F1-Score | 0.773 |
+**Target performance (not yet measured):** AUC-ROC ≥ 0.80 on a held-out synthetic set,
+with precision and recall reported per threshold once the model exists. The comparison
+against non-graph baselines is the point of the experiment and will be published with the
+training notebook.
 
 ### 2. Adverse Drug Event Prediction
 
@@ -378,29 +375,19 @@ API_PORT=8000
 
 ## 📈 Results & Evaluation
 
-### Knowledge Graph Statistics
+Nothing to report yet. This section fills in as components land, in this order:
 
-| Metric | Value |
-|--------|-------|
-| Total Nodes | 52,847 |
-| Total Relationships | 187,392 |
-| Patient Nodes | 10,000 |
-| Condition Nodes | 8,234 |
-| Medication Nodes | 2,156 |
-| Avg. Relationships per Patient | 18.7 |
+1. **Knowledge graph statistics** from the committed graph builder on the synthetic Synthea cohort: node and relationship counts by type, average relationships per patient.
+2. **Model comparison** on a held-out split: logistic regression, random forest, XGBoost, and XGBoost with graph features (PageRank, community membership, comorbidity paths). Same split, same metrics (AUC, precision, recall, F1), seeds committed.
+3. **GraphRAG retrieval quality** scored separately from generation: recall@k of the governing subgraph, then answer faithfulness.
 
-### Model Performance Comparison
-
-| Model | AUC | Precision | Recall | F1 |
-|-------|-----|-----------|--------|-----|
-| Logistic Regression | 0.721 | 0.684 | 0.698 | 0.691 |
-| Random Forest | 0.798 | 0.752 | 0.723 | 0.737 |
-| XGBoost | 0.832 | 0.781 | 0.745 | 0.763 |
-| **XGBoost + Graph Features** | **0.847** | **0.792** | **0.756** | **0.773** |
+Numbers appear here only with the notebook or script that produced them.
 
 ---
 
 ## 🧪 Testing
+
+The test suite is on the roadmap and not yet committed; these are the commands it will run under.
 
 ```bash
 # Run all tests
@@ -417,10 +404,8 @@ pytest tests/test_knowledge_graph.py -v
 
 ## 📚 Documentation
 
-- [Architecture Deep Dive](docs/architecture.md)
-- [Ontology Design](docs/ontology-design.md)
-- [Model Evaluation](docs/model-evaluation.md)
-- [API Reference](http://localhost:8000/docs)
+Design documents (architecture deep dive, ontology design, model evaluation) are on the
+roadmap and will live under `docs/` when written. Until then this README is the design.
 
 ---
 
